@@ -1,1 +1,40 @@
-#sample
+# Build outputs
+**/build/
+build/
+app/build/
+edge-store/build/
+
+# Gradle cache
+**/.gradle/
+.gradle/
+
+# IDE and local configs
+*.iml
+*.ipr
+*.iws
+.idea/
+.DS_Store
+local.properties
+
+# Native build cache
+.cxx/
+
+# Binary artifacts
+**/*.apk
+**/*.apks
+**/*.aab
+**/*.aar
+**/*.jks
+**/*.keystore
+**/*.lock
+**/*.o
+**/*.so
+*.apk
+*.apks
+*.aab
+*.aar
+*.jar
+*.png
+
+# Profiling / capture outputs
+captures/

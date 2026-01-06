@@ -123,8 +123,8 @@ private fun TaskRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(task.name, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
-                Text("Local id: ${'$'}{task.id}", style = MaterialTheme.typography.bodySmall)
-                Text("Remote id: ${'$'}{task.remoteId ?: "none"}", style = MaterialTheme.typography.bodySmall)
+                Text("Local id: ${task.id}", style = MaterialTheme.typography.bodySmall)
+                Text("Remote id: ${task.remoteId ?: "none"}", style = MaterialTheme.typography.bodySmall)
             }
             Button(onClick = { onSelect(task.id) }) { Text(if (selected) "Selected" else "Select") }
         }
@@ -162,7 +162,7 @@ private fun ProgressSection(progress: List<TaskProgress>, onAdd: (String) -> Uni
                 Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(item.note)
-                        Text("Progress id: ${'$'}{item.id}", style = MaterialTheme.typography.bodySmall)
+                        Text("Progress id: ${item.id}", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

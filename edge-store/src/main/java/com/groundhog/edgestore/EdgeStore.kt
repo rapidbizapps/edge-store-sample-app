@@ -2,7 +2,9 @@ package com.groundhog.edgestore
 
 import android.content.Context
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.*
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import java.io.File
 import java.util.UUID
 
@@ -67,6 +69,6 @@ class EdgeStore(private val context: Context, private val storeName: String) {
 
 private class MapSerializerAdapter<T>(private val valueSerializer: KSerializer<T>) :
     KSerializer<Map<String, T>> by kotlinx.serialization.builtins.MapSerializer(
-        kotlinx.serialization.builtins.serializer(),
+        String.serializer(),
         valueSerializer
     )

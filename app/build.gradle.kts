@@ -34,7 +34,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":edge-store"))
+    implementation("com.github.rapidbizapps:edge-store:main-SNAPSHOT")
 
     val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
     implementation(composeBom)

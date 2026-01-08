@@ -1,9 +1,9 @@
 # Edge Store Sample Android App
 
-A minimal Android sample demonstrating how to integrate the Edge Store library using a copied Gradle module. The app shows CRUD for `Task` items and a second `TaskProgress` collection stored in the same local store.
+A minimal Android sample demonstrating how to integrate the Edge Store library from the upstream GitHub repo. The app shows CRUD for `Task` items and a second `TaskProgress` collection stored in the same local store.
 
 ## Dependency wiring
-- The repository vendors the `edge-store` module directly (approach B: copied Gradle module). It is included in `settings.gradle.kts` and referenced from `app/build.gradle.kts` via `implementation(project(":edge-store"))`.
+- The app pulls Edge Store from the upstream GitHub repo via JitPack (`com.github.rapidbizapps:edge-store:main-SNAPSHOT`) configured in `settings.gradle.kts` and used in `app/build.gradle.kts`.
 - The library is initialized through `EdgeStoreInitializer` and consumed only through its APIs in the app code.
 
 ## Running the app

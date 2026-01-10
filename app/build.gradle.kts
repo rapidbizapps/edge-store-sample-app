@@ -18,6 +18,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     composeOptions {
@@ -34,7 +35,7 @@ android {
 }
 
 dependencies {
-    implementation("com.github.rapidbizapps:edge-store:main-SNAPSHOT")
+    implementation(project(":edge-store"))
 
     val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
     implementation(composeBom)

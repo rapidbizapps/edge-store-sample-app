@@ -3,7 +3,6 @@ package com.groundhog.edgestoresample
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.groundhog.edgestore.EdgeStoreInitializer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,7 +40,7 @@ class TasksViewModel(private val repository: TasksRepository) : ViewModel() {
 
     fun updateTask(id: String, newName: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            val task = repository.getTasks().firstOrNull { it.id == id } ?: return@launch
+            val task = repository.getTasks().firstOrNull { it._id == id } ?: return@launch
             task.name = newName
             repository.updateTask(task)
             refresh()
@@ -77,8 +76,7 @@ class TasksViewModel(private val repository: TasksRepository) : ViewModel() {
     companion object {
         fun factory(): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val store = EdgeStoreInitializer.store("tasks")
-                val repository = TasksRepository(store)
+                val repository = TasksRepository()
                 @Suppress("UNCHECKED_CAST")
                 return TasksViewModel(repository) as T
             }

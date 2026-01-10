@@ -1,41 +1,39 @@
 package com.groundhog.edgestoresample
 
 import android.util.Log
-import com.groundhog.edgestore.EdgeStore
 
-class TasksRepository(private val store: EdgeStore) {
-    private val tasksCollection = "tasks"
-    private val progressCollection = "progress"
+/**
+ * Repository layer that delegates to DAOs.
+ * Provides logging and can be extended with additional business logic.
+ */
+class TasksRepository {
 
-    fun getTasks(): List<Task> = store.getAll(tasksCollection, Task.serializer())
+    fun getTasks(): List<Task> = Tasks.findAll()
 
     fun createTask(name: String): Task {
-        val task = Task(name = name)
-        val saved = store.save(tasksCollection, task, Task.serializer())
-        Log.d(TAG, "Created task ${'$'}{saved.id} with name=${'$'}name")
-        return saved
+        val task = Tasks.create(name)
+        Log.d(TAG, "Created task ${task._id} with name=$name")
+        return task
     }
 
-    fun updateTask(task: Task): Task {
-        val updated = store.save(tasksCollection, task, Task.serializer())
-        Log.d(TAG, "Updated task ${'$'}{updated.id} to name=${'$'}{updated.name}")
-        return updated
+    fun updateTask(task: Task) {
+        Tasks.update(task)
+        Log.d(TAG, "Updated task ${task._id} to name=${task.name}")
     }
 
     fun deleteTask(taskId: String) {
-        store.delete(tasksCollection, taskId, Task.serializer())
-        Log.d(TAG, "Deleted task ${'$'}taskId")
+        Tasks.delete(taskId)
+        Log.d(TAG, "Deleted task $taskId")
     }
 
     fun addProgress(taskId: String, note: String): TaskProgress {
-        val progress = TaskProgress(taskId = taskId, note = note)
-        val saved = store.save(progressCollection, progress, TaskProgress.serializer())
-        Log.d(TAG, "Added progress ${'$'}{saved.id} for task=${'$'}taskId")
-        return saved
+        val progress = TaskProgresses.create(taskId, note)
+        Log.d(TAG, "Added progress ${progress._id} for task=$taskId")
+        return progress
     }
 
     fun getProgressFor(taskId: String): List<TaskProgress> =
-        store.getAll(progressCollection, TaskProgress.serializer()).filter { it.taskId == taskId }
+        TaskProgresses.findByTaskId(taskId)
 
     companion object {
         private const val TAG = "TasksRepository"

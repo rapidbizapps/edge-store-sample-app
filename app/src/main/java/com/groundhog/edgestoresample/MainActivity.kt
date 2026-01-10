@@ -100,7 +100,7 @@ private fun TaskList(
                 onSelect = onSelect,
                 onDelete = onDelete,
                 onUpdate = onUpdate,
-                selected = selectedId == task.id
+                selected = selectedId == task._id
             )
         }
     }
@@ -114,7 +114,7 @@ private fun TaskRow(
     onUpdate: (String, String) -> Unit,
     selected: Boolean
 ) {
-    val updatedName = remember(task.id) { mutableStateOf(task.name) }
+    val updatedName = remember(task._id) { mutableStateOf(task.name) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -123,10 +123,9 @@ private fun TaskRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(task.name, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
-                Text("Local id: ${task.id}", style = MaterialTheme.typography.bodySmall)
-                Text("Remote id: ${task.remoteId ?: "none"}", style = MaterialTheme.typography.bodySmall)
+                Text("ID: ${task._id}", style = MaterialTheme.typography.bodySmall)
             }
-            Button(onClick = { onSelect(task.id) }) { Text(if (selected) "Selected" else "Select") }
+            Button(onClick = { onSelect(task._id) }) { Text(if (selected) "Selected" else "Select") }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -136,8 +135,8 @@ private fun TaskRow(
                 onValueChange = { updatedName.value = it },
                 label = { Text("Update name") }
             )
-            Button(onClick = { onUpdate(task.id, updatedName.value) }) { Text("Save") }
-            Button(onClick = { onDelete(task.id) }) { Text("Delete") }
+            Button(onClick = { onUpdate(task._id, updatedName.value) }) { Text("Save") }
+            Button(onClick = { onDelete(task._id) }) { Text("Delete") }
         }
     }
 }
@@ -162,7 +161,7 @@ private fun ProgressSection(progress: List<TaskProgress>, onAdd: (String) -> Uni
                 Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(item.note)
-                        Text("Progress id: ${item.id}", style = MaterialTheme.typography.bodySmall)
+                        Text("Progress id: ${item._id}", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

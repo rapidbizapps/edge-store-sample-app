@@ -1,6 +1,5 @@
 package com.groundhog.edgestoresample
 
-import edgestore.Edge
 import edgestore.EdgeContext
 import edgestore.EdgeFilter
 import edgestore.EntityDao
@@ -22,7 +21,7 @@ object Tasks : EntityDao<Task>(Task::class, TaskEntity) {
         val task = Task(name = name)
         store().create(
             entity,
-            serializer.serialize(task),
+            task,
             EdgeContext(source = "ui")
         )
         return task
@@ -35,7 +34,7 @@ object Tasks : EntityDao<Task>(Task::class, TaskEntity) {
         store().update(
             entity,
             task._id,
-            serializer.serialize(task),
+            task,
             EdgeContext(source = "ui")
         )
     }
@@ -68,7 +67,7 @@ object TaskProgresses : EntityDao<TaskProgress>(TaskProgress::class, TaskProgres
         val progress = TaskProgress(taskId = taskId, note = note)
         store().create(
             entity,
-            serializer.serialize(progress),
+            progress,
             EdgeContext(source = "ui")
         )
         return progress

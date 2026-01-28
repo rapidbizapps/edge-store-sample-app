@@ -1,40 +1,31 @@
 package com.groundhog.edgestoresample
 
-import edgestore.EdgeEntity
-import edgestore.annotation.EdgeId
-import edgestore.annotation.EdgeModel
-import kotlinx.serialization.Serializable
-import java.util.UUID
+import edgestore.BaseModel
+import edgestore.annotation.Entity
+
+/**
+ * TaskProgress entity - tracks progress notes for tasks.
+ */
+@Entity
+data class TaskProgress(
+    val taskId: String,
+    val note: String
+) : BaseModel()
 
 /**
  * Task entity - a simple serializable data class.
  * No ObjectBox annotations needed - edge-store handles storage internally.
  */
-@EdgeModel
-@Serializable
+@Entity
 data class Task(
-    @EdgeId
-    val _id: String = UUID.randomUUID().toString(),
     var name: String = ""
-)
-
-/**
- * TaskProgress entity - tracks progress notes for tasks.
- */
-@EdgeModel
-@Serializable
-data class TaskProgress(
-    @EdgeId
-    val _id: String = UUID.randomUUID().toString(),
-    val taskId: String,
-    val note: String
-)
+) : BaseModel()
 
 /**
  * EdgeEntity descriptor for Task.
  * Used by EdgeStore for type-safe operations.
  */
-object TaskEntity : EdgeEntity<Task> {
+object TaskEntity : edgestore.EdgeEntity<Task> {
     override val name: String = "task"
     override val clazz: Class<Task> = Task::class.java
 }
@@ -42,7 +33,7 @@ object TaskEntity : EdgeEntity<Task> {
 /**
  * EdgeEntity descriptor for TaskProgress.
  */
-object TaskProgressEntity : EdgeEntity<TaskProgress> {
+object TaskProgressEntity : edgestore.EdgeEntity<TaskProgress> {
     override val name: String = "task_progress"
     override val clazz: Class<TaskProgress> = TaskProgress::class.java
 }

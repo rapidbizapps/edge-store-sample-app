@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.groundhog.edgestoresample.Task
+import com.groundhog.edgestoresample.TaskProgress
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,9 +41,16 @@ class MainActivity : ComponentActivity() {
             val selectedTaskId by viewModel.selectedTaskId.collectAsState()
             val progress by viewModel.progress.collectAsState()
 
-            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Edge Store Tasks", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Edge Store Tasks",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
                     Spacer(modifier = Modifier.height(12.dp))
                     CreateTaskSection(onCreate = viewModel::createTask)
                     Spacer(modifier = Modifier.height(12.dp))
@@ -57,7 +66,10 @@ class MainActivity : ComponentActivity() {
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     if (selectedTaskId != null) {
-                        Text("Progress for selected task", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Progress for selected task",
+                            style = MaterialTheme.typography.titleMedium
+                        )
                         ProgressSection(
                             progress = progress,
                             onAdd = { note -> viewModel.addProgress(note) }
@@ -79,7 +91,11 @@ private fun CreateTaskSection(onCreate: (String) -> Unit) {
             onValueChange = { text.value = it },
             label = { Text("Task name") }
         )
-        Button(onClick = { if (text.value.isNotBlank()) { onCreate(text.value); text.value = "" } }) {
+        Button(onClick = {
+            if (text.value.isNotBlank()) {
+                onCreate(text.value); text.value = ""
+            }
+        }) {
             Text("Create Task")
         }
     }
@@ -120,9 +136,15 @@ private fun TaskRow(
             .fillMaxWidth()
             .padding(8.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(task.name, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
+                Text(
+                    task.name ?: "",
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+                )
                 Text("ID: ${task._id}", style = MaterialTheme.typography.bodySmall)
             }
             Button(onClick = { onSelect(task._id) }) { Text(if (selected) "Selected" else "Select") }
@@ -131,11 +153,11 @@ private fun TaskRow(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 modifier = Modifier.weight(1f),
-                value = updatedName.value,
+                value = updatedName.value ?: "",
                 onValueChange = { updatedName.value = it },
                 label = { Text("Update name") }
             )
-            Button(onClick = { onUpdate(task._id, updatedName.value) }) { Text("Save") }
+            Button(onClick = { onUpdate(task._id, updatedName.value ?: "") }) { Text("Save") }
             Button(onClick = { onDelete(task._id) }) { Text("Delete") }
         }
     }
@@ -152,7 +174,11 @@ private fun ProgressSection(progress: List<TaskProgress>, onAdd: (String) -> Uni
             label = { Text("Progress note") }
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { if (note.value.isNotBlank()) { onAdd(note.value); note.value = "" } }) {
+            Button(onClick = {
+                if (note.value.isNotBlank()) {
+                    onAdd(note.value); note.value = ""
+                }
+            }) {
                 Text("Add Progress")
             }
         }
@@ -160,7 +186,7 @@ private fun ProgressSection(progress: List<TaskProgress>, onAdd: (String) -> Uni
             items(progress) { item ->
                 Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(8.dp)) {
-                        Text(item.note)
+                        Text(item.note ?: "")
                         Text("Progress id: ${item._id}", style = MaterialTheme.typography.bodySmall)
                     }
                 }
